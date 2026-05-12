@@ -1,0 +1,51 @@
+<svg width="200" height="80" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .grid { stroke: #ccc; stroke-width: 1; fill: none; }
+      .obs { fill: #444; }
+      .agent { stroke: #000; stroke-width: 2; }
+    </style>
+  </defs>
+  <!-- Grid and Obstacles -->
+  <rect width="200" height="80" fill="#fff" />
+  <rect x="40" y="40" width="40" height="40" class="obs" />
+  <rect x="120" y="40" width="40" height="40" class="obs" />
+  <line x1="0" y1="0" x2="200" y2="0" class="grid" />
+  <line x1="0" y1="40" x2="200" y2="40" class="grid" />
+  <line x1="0" y1="80" x2="200" y2="80" class="grid" />
+  <line x1="0" y1="0" x2="0" y2="80" class="grid" />
+  <line x1="40" y1="0" x2="40" y2="80" class="grid" />
+  <line x1="80" y1="0" x2="80" y2="80" class="grid" />
+  <line x1="120" y1="0" x2="120" y2="80" class="grid" />
+  <line x1="160" y1="0" x2="160" y2="80" class="grid" />
+  <line x1="200" y1="0" x2="200" y2="80" class="grid" />
+  <!-- Agents -->
+  <!-- Goal for Agent 0 -->
+  <g opacity="0.6">
+    <line x1="170.0" y1="50.0" x2="190.0" y2="70.0" stroke="rgb(229, 45, 45)" stroke-width="3" />
+    <line x1="190.0" y1="50.0" x2="170.0" y2="70.0" stroke="rgb(229, 45, 45)" stroke-width="3" />
+    <circle cx="180.0" cy="60.0" r="12.0" fill="none" stroke="rgb(229, 45, 45)" stroke-width="2" />
+  </g>
+  <circle id="agent0" cx="60.0" cy="20.0" r="13.333333333333334" fill="rgb(229, 45, 45)" class="agent">
+    <animate attributeName="cx" values="60.0;100.0;140.0;180.0;180.0;180.0" keyTimes="0.000;0.200;0.400;0.600;0.800;1.000" dur="3.0s" repeatCount="indefinite" />
+    <animate attributeName="cy" values="20.0;20.0;20.0;20.0;60.0;60.0" keyTimes="0.000;0.200;0.400;0.600;0.800;1.000" dur="3.0s" repeatCount="indefinite" />
+  </circle>
+  <text x="60.0" y="20.0" fill="#000" font-size="13.333333333333334" font-family="sans-serif" text-anchor="middle" dominant-baseline="central" font-weight="bold">
+    <animate attributeName="x" values="60.0;100.0;140.0;180.0;180.0;180.0" keyTimes="0.000;0.200;0.400;0.600;0.800;1.000" dur="3.0s" repeatCount="indefinite" />
+    <animate attributeName="y" values="20.0;20.0;20.0;20.0;60.0;60.0" keyTimes="0.000;0.200;0.400;0.600;0.800;1.000" dur="3.0s" repeatCount="indefinite" />
+  0</text>
+  <!-- Goal for Agent 1 -->
+  <g opacity="0.6">
+    <line x1="10.0" y1="50.0" x2="30.0" y2="70.0" stroke="rgb(45, 229, 229)" stroke-width="3" />
+    <line x1="30.0" y1="50.0" x2="10.0" y2="70.0" stroke="rgb(45, 229, 229)" stroke-width="3" />
+    <circle cx="20.0" cy="60.0" r="12.0" fill="none" stroke="rgb(45, 229, 229)" stroke-width="2" />
+  </g>
+  <circle id="agent1" cx="100.0" cy="20.0" r="13.333333333333334" fill="rgb(45, 229, 229)" class="agent">
+    <animate attributeName="cx" values="100.0;100.0;100.0;60.0;20.0;20.0" keyTimes="0.000;0.200;0.400;0.600;0.800;1.000" dur="3.0s" repeatCount="indefinite" />
+    <animate attributeName="cy" values="20.0;60.0;20.0;20.0;20.0;60.0" keyTimes="0.000;0.200;0.400;0.600;0.800;1.000" dur="3.0s" repeatCount="indefinite" />
+  </circle>
+  <text x="100.0" y="20.0" fill="#000" font-size="13.333333333333334" font-family="sans-serif" text-anchor="middle" dominant-baseline="central" font-weight="bold">
+    <animate attributeName="x" values="100.0;100.0;100.0;60.0;20.0;20.0" keyTimes="0.000;0.200;0.400;0.600;0.800;1.000" dur="3.0s" repeatCount="indefinite" />
+    <animate attributeName="y" values="20.0;60.0;20.0;20.0;20.0;60.0" keyTimes="0.000;0.200;0.400;0.600;0.800;1.000" dur="3.0s" repeatCount="indefinite" />
+  1</text>
+</svg>

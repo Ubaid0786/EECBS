@@ -21,6 +21,12 @@ def parse_args():
     parser.add_argument("--output-dir", type=Path, default=Path("dataset"), help="Base output directory")
     parser.add_argument("--seed", type=int, default=0, help="Random seed")
     parser.add_argument("--solver", type=Path, default=Path("./eecbs"), help="Path to the eecbs executable")
+    
+    # Custom map/scenario args
+    parser.add_argument("--custom-map", type=Path, default=None, help="Path to a custom map file")
+    parser.add_argument("--custom-scen", type=Path, default=None, help="Path to a custom scenario file")
+    parser.add_argument("--runs", type=int, default=None, help="Number of runs (overrides --runs-per-map if set)")
+    
     return parser.parse_args()
 
 
@@ -90,6 +96,48 @@ def main():
     random.seed(args.seed)
     make_dirs(args.output_dir)
 
+    runs_per_map = args.runs if args.runs is not None else args.runs_per_map
+
+    if args.custom_map:
+        map_path = args.custom_map
+        print(f"Using custom map: {map_path}")
+        
+        # Try to parse the grid for free cells if we need to generate scenarios
+        grid = []
+        if not args.custom_scen:
+            with map_path.open("r", encoding="utf-8") as f:
+                lines = [line.strip() for line in f.read().splitlines() if line.strip()]
+            in_map = False
+            for line in lines:
+                if in_map:
+                    grid.append(line)
+                elif line == "map":
+                    in_map = True
+            if not grid:
+                grid = lines[1:] # Fallback for simple rows,cols format
+                
+        for run_index in range(1, runs_per_map + 1):
+            if args.custom_scen:
+                scen_path = args.custom_scen
+            else:
+                scen_name = f"custom_run_{run_index:02d}.scen"
+                scen_path = args.output_dir / "scens" / scen_name
+                free_cells = all_free_cells(grid)
+                if len(free_cells) < 2 * args.agents:
+                    raise RuntimeError("Not enough free cells")
+                starts_goals = sample_agents(free_cells, args.agents)
+                write_scenario(scen_path, args.agents, starts_goals)
+
+            result_path = args.output_dir / "results" / f"custom_run_{run_index:02d}.csv"
+            paths_path = args.output_dir / "paths" / f"custom_run_{run_index:02d}_paths.txt"
+            
+            rc = run_solver(args.solver, map_path, scen_path, result_path, paths_path, args.timeout, args.suboptimality)
+            if rc != 0:
+                print(f"Warning: solver exited with code {rc} on custom scenario")
+        
+        print("Dataset generation complete.")
+        return
+
     for map_index in range(1, args.num_maps + 1):
         map_name = f"map_{map_index:03d}.map"
         map_path = args.output_dir / "maps" / map_name
@@ -102,7 +150,7 @@ def main():
                 f"Map {map_name} has only {len(free_cells)} free cells; need at least {2 * args.agents}."
             )
 
-        for run_index in range(1, args.runs_per_map + 1):
+        for run_index in range(1, runs_per_map + 1):
             scen_name = f"map_{map_index:03d}_run_{run_index:02d}.scen"
             scen_path = args.output_dir / "scens" / scen_name
             result_path = args.output_dir / "results" / f"map_{map_index:03d}_run_{run_index:02d}.csv"
@@ -120,3 +168,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
